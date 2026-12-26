@@ -14,7 +14,7 @@ An agent skill that finds and fixes signs of AI writing in **English and Arabic*
 
 ## Install
 
-**Claude app:** upload the `.skill` file, or a zip of this folder, where your account lets you add skills.
+**Claude app:** upload a zip of this folder, where your account lets you add skills.
 
 **Claude Code:**
 
@@ -29,12 +29,12 @@ Then ask: `استخدم أبو عدس وافحص هذا النص` or `Use abuada
 Python 3.8 or later, no packages needed. Reads `.txt`, `.md` and `.docx`.
 
 ```bash
-python scripts/scan.py draft.docx
-python scripts/scan.py edited.docx --compare draft.docx
-python tests/test_scan.py
+python3 scripts/scan.py draft.docx
+python3 scripts/scan.py edited.docx --compare draft.docx
+python3 tests/test_scan.py
 ```
 
-`--compare` lists numbers, DOIs and citations that an edit lost or added.
+`--compare` lists numbers, DOIs and citations that an edit lost or added, and places where the meaning may have shifted (units, `<` and `>`, negation, "may", cause words, quotations). It cannot see everything: swapped group names and new claims without numbers need a human reader. Files above about 1 MB are slow to compare.
 
 ## Limits
 
@@ -42,6 +42,7 @@ python tests/test_scan.py
 - It does not promise that a text will pass an AI detector.
 - Do not use a report as the only reason to penalise a student.
 - The Arabic list is a working list, not one measured in a study.
+- In 695 nursing abstracts from before ChatGPT, the scanner gave no strong match and 11 medium matches. One medium match is normal in human writing.
 - Follow your journal's or university's rules on disclosing AI use.
 
 لا تثبت المهارة من كتب النص، ولا تعطي نسبة مئوية، ولا تضمن تجاوز أدوات الكشف، ولا يصح الاعتماد على تقريرها وحده لمعاقبة طالب.
@@ -51,7 +52,8 @@ python tests/test_scan.py
 - `SKILL.md`: instructions
 - `references/`: English signs, Arabic signs, academic text, evidence
 - `scripts/scan.py`: scanner
-- `tests/`: tests
+- `tests/`: unit tests, and a stress test that needs `python-docx`
+- `CHANGELOG.md`: changes
 
 ## Sources and license
 
