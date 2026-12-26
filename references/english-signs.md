@@ -51,26 +51,30 @@ These come from tests of a few models. Another model may show none of them.
 
 | Sign | Watch for | Fix |
 |---|---|---|
-| Dense style words (WP:AIVOCAB) | crucial, pivotal, intricate, enhance, foster, underscore, showcase, highlight, comprehensive, notably, robust, landscape, interplay, meticulous, garner, testament, tapestry, delve | plain word |
+| Dense style words (WP:AIVOCAB) | crucial, pivotal, intricate, foster, underscore, showcase, highlight, notably, robust, landscape, interplay, meticulous, garner, testament, tapestry, delve | plain word |
 | Avoiding is/has (WP:AINOCOPULA) | serves as, stands as, boasts, features | is, has |
-| Negative parallelism (WP:AIPARALLEL) | "not just X but Y", "it's not X, it's Y" | state Y |
+| Negative parallelism (WP:AIPARALLEL) | "not just X but Y", "it's not X, it's Y" | say both if both are claims (X and Y); state Y only if X is empty |
 | Threes (WP:RO3) | three adjectives, three benefits, three clauses | keep what adds something |
 | Heavy nouns | "the implementation of the utilization of" | use the verb |
 | Section recap (WP:INCONCLUSION) | "In summary", "Overall" repeating the section | cut |
 | Swapped synonyms | patients / individuals / participants for one group | one term throughout |
 
 "Delve" and "tapestry" have nearly vanished from newer models. Their absence means nothing; their presence suggests an older tool.
+These words are now common in published papers, so a cluster of only these words is weak. "Enhance" and "comprehensive" are ordinary in nursing papers and are not signs.
 Keep technical uses: robust standard errors, significant (p < .05), enhanced recovery.
 
 ## 5. Rhythm and layout (weak)
 
-- Sentences of nearly equal length; paragraphs of equal size and the same internal shape
+- Sentences of nearly equal length; paragraphs of equal size and the same internal shape. This does not apply to abstracts, which are even in human writing too
+- The same point repeated in new words. Do not count this for second-language writers
 - Title Case In Headings, bold in the middle of prose, bullets that all start with a bold label
 - Emoji before headings, keycap numbers, arrows, a rule between every section
 - Small tables that should be one sentence; a heading followed by a line repeating it
 - Em dashes (WP:AIDASH): rates vary widely by model and some newer ones avoid them. Neither many nor none is evidence
 
 ## 6. Not signs (WP:AIDETECTIVE)
+
+Common in human papers, so weak even together with one other sign: "in recent years", "in conclusion", "not only", "studies have shown", "plays a key role", "despite this".
 
 Correct grammar, formal or dry prose, one transition word, curly quotes, missing citations, contractions, mixed registers. Text from before 30 November 2022 is almost never chatbot text.
 

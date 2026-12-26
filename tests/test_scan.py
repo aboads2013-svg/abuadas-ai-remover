@@ -24,7 +24,7 @@ class ScanTest(unittest.TestCase):
         for t in ("يلعب التمريض دورًا محوريًا", "يلعب التمريض دورا محوريا", "يُعَدّ حجر الزاوية"):
             self.assertIn("inflated importance", signs(t), t)
         self.assertIn("vague authority", signs("يرى الخبراء أن"))
-        self.assertIn("negative parallelism", signs("لا يقتصر على المريض"))
+        self.assertIn("negative parallelism", signs("لا يقتصر الأثر على المريض بل يتعداه إلى الأسرة"))
         self.assertIn("chat reply", signs("هل ترغب في أن أضيف"))
 
     def test_plain_writing_has_no_strong_or_medium(self):
@@ -39,12 +39,39 @@ class ScanTest(unittest.TestCase):
 
     def test_compare(self):
         old = "In 312 students, 40% used it (Ali, 2024) https://doi.org/10.1000/abc.1."
-        self.assertEqual({"lost": [], "added": []}, s.compare("40% of 312 students used it (Ali, 2024). 10.1000/abc.1", old))
+        same = s.compare("Of 312 students, 40 % used it (Ali, 2024). 10.1000/ABC.1", old)
+        self.assertEqual({"lost": [], "added": [], "check": []}, same)
         d = s.compare("In 321 students, 40% used it.", old)
         self.assertIn("number 312", d["lost"])
         self.assertIn("number 321", d["added"])
         self.assertIn("citation (Ali, 2024)", d["lost"])
         self.assertIn("DOI 10.1000/abc.1", d["lost"])
+
+    def test_compare_small_changes(self):
+        for old, new in (("r = .34", "r = .43"), ("p = .04", "p = .004"), ("r = -0.45", "r = 0.45"),
+                         ("شملت الدراسة 90 ممرضة و45 طبيبًا", "شملت الدراسة 90 ممرضة و54 طبيبًا"),
+                         ("Ali (2024) found", "Omar (2024) found")):
+            d = s.compare(new, old)
+            self.assertTrue(d["lost"] and d["added"], (old, new))
+
+    def test_compare_meaning(self):
+        for old, new in (("It may be linked to stress.", "It is linked to stress."),
+                         ("Raters were not blinded.", "Raters were blinded."),
+                         ("Sleep was associated with stress.", "Sleep caused stress."),
+                         ("They took 5 mg.", "They took 5 g."), ("p < .05", "p > .05"),
+                         ("He said \"I never slept well\".", "He said \"I rarely slept well\"."),
+                         ("Scores were 12 in group A and 19 in group B.", "Scores were 19 in group A and 12 in group B."),
+                         ("قد يرتبط الالتزام بالدعم", "يرتبط الالتزام بالدعم")):
+            self.assertTrue(s.compare(new, old)["check"], (old, new))
+
+    def test_code_digits_are_not_facts(self):
+        d = s.compare("Sleep helps.", "Sleep helps. :contentReference[oaicite:2]{index=2}")
+        self.assertEqual([], d["lost"])
+
+    def test_quoted_speech_and_arabic_blanks(self):
+        self.assertEqual(set(), signs("هل ترغب في أن تشارك في الدراسة؟", "strong"))
+        self.assertEqual(set(), signs("Would you like me to call your son?", "strong"))
+        self.assertIn("unfilled blank", signs("[أدخل المرجع هنا]", "strong"))
 
     def test_docx_and_empty(self):
         path = os.path.join(tempfile.mkdtemp(), "a.docx")
